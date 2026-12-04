@@ -8,6 +8,7 @@ const categoryStyles: Record<string, { bar: string; pill: string }> = {
   stats: { bar: "bg-blue-400", pill: "bg-blue-50 text-blue-700" },
   cognitive: { bar: "bg-yellow-400", pill: "bg-yellow-50 text-yellow-800" },
   ai: { bar: "bg-rose-400", pill: "bg-rose-50 text-rose-700" },
+  data: { bar: "bg-emerald-400", pill: "bg-emerald-50 text-emerald-700" }, // Data Engineering
 }
 
 // Filter tabs. The keys match the "strengths" field on each project in resume-data.json.

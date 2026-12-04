@@ -100,7 +100,8 @@
     },
     {
       "category": "Software & Development",
-      "items": ["React", "FastAPI", "pytest", "Git/GitHub"],
+      "items": ["React", "FastAPI", "pytest", "Git/GitHub", "Docker", "Kubernetes (Minikube)", "Helm", "Apache Kafka", "Neo4j (Cypher, Graph Data Science)"],
+      "cvItems": { "research": ["React", "FastAPI", "pytest", "Git/GitHub"] },
       "portfolioColor": "bg-orange-50 text-orange-700 border-orange-200",
       "cvOrder": { "industry": 3, "research": 5, "full": 5 }
     },
@@ -193,11 +194,11 @@
       "portfolioCategory": "ai",
       "portfolioTags": ["Fairness in ML", "LLM Bias", "BBQ Benchmark", "Data Preprocessing"],
       "links": [],
-      "cvOrder": { "industry": 3, "research": 3, "full": 5 }
+      "cvOrder": { "industry": 3, "research": 3, "full": 6 }
     },
     {
       "id": "batadal-anomaly-detection",
-      "portfolioOrder": 5,
+      "portfolioOrder": 7,
       "strengths": ["data-modeling"],
       "title": "Cyber Attack Detection in Water System Sensor Data (CSE 575, in progress)",
       "methods": ["Anomaly detection", "Time series", "Feature engineering", "Ridge regression"],
@@ -210,11 +211,11 @@
       "portfolioCategory": "ai",
       "portfolioTags": ["Anomaly Detection", "Time Series", "Ridge Regression", "Cybersecurity"],
       "links": [],
-      "cvOrder": { "industry": 5, "full": 10 }
+      "cvOrder": { "industry": 6, "full": 11 }
     },
     {
       "id": "trust-in-advice",
-      "portfolioOrder": 4,
+      "portfolioOrder": 6,
       "featured": true,
       "strengths": ["data-modeling", "experiments"],
       "title": "Trust in Advice: AI vs. Human Sources (Data Analysis & Written Report)",
@@ -271,8 +272,59 @@
       "cvOrder": { "industry": 4, "full": 3 }
     },
     {
+      "id": "nyc-taxi-graph-analytics",
+      "portfolioOrder": 4,
+      "strengths": ["apps-tools"],
+      "title": "Graph Analytics on NYC Taxi Data (CSE 511)",
+      "stack": ["Docker", "Neo4j", "Neo4j Graph Data Science", "Cypher", "Python (pandas, pyarrow, neo4j driver)"],
+      "methods": ["Graph modeling", "PageRank", "Breadth-First Search"],
+      "bullets": [
+        "Built a Docker image that installs Neo4j and the Graph Data Science plugin and loads NYC taxi trips (Bronx, March 2022) as a graph at build time: 42 zone nodes and 1,530 trip relationships.",
+        "Ran PageRank (weighted by distance or fare) and Breadth-First Search from a Python client using the Neo4j driver.",
+        "Solved data-loading issues such as timestamp formats and keeping every trip as its own relationship (MERGE for zones, CREATE for trips)."
+      ],
+      "portfolioMeta": "2026 · Class Project",
+      "portfolioInst": "Arizona State University",
+      "portfolioCategory": "data",
+      "portfolioTags": ["Graph Databases", "Neo4j", "Docker", "PageRank"],
+      "links": [
+        { "label": "View on GitHub", "href": "https://github.com/hima0921/nyc-taxi-graph-analytics" }
+      ]
+    },
+    {
+      "id": "nyc-taxi-streaming-pipeline",
+      "portfolioOrder": 5,
+      "strengths": ["apps-tools"],
+      "title": "Real-Time NYC Taxi Streaming Pipeline (CSE 511)",
+      "stack": ["Kubernetes (Minikube)", "Helm", "Apache Kafka", "Kafka Connect", "ZooKeeper", "Neo4j", "Python (confluent-kafka)", "WSL2"],
+      "methods": ["Stream processing", "Container orchestration"],
+      "bullets": [
+        "Built a streaming pipeline on a local Kubernetes cluster (Minikube, Helm): a Python producer sends taxi trips to Kafka, and Kafka Connect writes them into a Neo4j graph.",
+        "Wrote Kubernetes manifests for ZooKeeper, Kafka (with separate listeners for inside and outside the cluster) and Kafka Connect, and installed Neo4j with its Helm chart.",
+        "Tuned memory and Java heap settings so all four services ran together on an 8 GB laptop."
+      ],
+      "portfolioMeta": "2026 · Class Project",
+      "portfolioInst": "Arizona State University",
+      "portfolioCategory": "data",
+      "portfolioTags": ["Kafka", "Kubernetes", "Helm", "Streaming Data"],
+      "links": [
+        { "label": "View on GitHub", "href": "https://github.com/hima0921/nyc-taxi-streaming-pipeline" }
+      ]
+    },
+    {
+      "id": "nyc-taxi-cse511-cv",
+      "title": "NYC Taxi Graph Analytics & Streaming Pipeline (CSE 511)",
+      "stack": ["Docker", "Neo4j", "Kafka", "Kubernetes", "Helm", "Python"],
+      "bullets": [
+        "Built a Dockerized Neo4j graph of NYC taxi trips (42 zones, 1,530 trips) and ran PageRank and BFS with Neo4j Graph Data Science.",
+        "Built a streaming pipeline on local Kubernetes (Python producer → Kafka → Kafka Connect → Neo4j), tuning memory so four services ran on an 8 GB laptop."
+      ],
+      "resumeLink": { "label": "GitHub", "href": "https://github.com/hima0921/nyc-taxi-graph-analytics" },
+      "cvOrder": { "industry": 5, "full": 4 }
+    },
+    {
       "id": "baseball-analysis",
-      "portfolioOrder": 12,
+      "portfolioOrder": 14,
       "strengths": ["data-modeling"],
       "title": "Predictive Analysis of Team Performance in Baseball using SAS",
       "stack": ["SAS"],
@@ -298,11 +350,11 @@
       "links": [
         { "label": "View Report", "href": "/HimaShanthi-Portfolio/projects/baseball-performance-analysis.pdf" }
       ],
-      "cvOrder": { "full": 8 }
+      "cvOrder": { "full": 9 }
     },
     {
       "id": "adp-stock",
-      "portfolioOrder": 13,
+      "portfolioOrder": 15,
       "strengths": ["data-modeling"],
       "title": "Predicting Daily Stock Prices of ADP using SAS",
       "stack": ["SAS"],
@@ -328,11 +380,11 @@
       "links": [
         { "label": "View Report", "href": "/HimaShanthi-Portfolio/projects/adp-stock-prediction.pdf" }
       ],
-      "cvOrder": { "full": 9 }
+      "cvOrder": { "full": 10 }
     },
     {
       "id": "stochastic-learning-model",
-      "portfolioOrder": 8,
+      "portfolioOrder": 10,
       "strengths": ["data-modeling", "apps-tools"],
       "title": "Dual-Timescale Model of Learning (ODE & SDE)",
       "stack": ["MATLAB", "R (Shiny, deSolve, ggplot2)"],
@@ -355,11 +407,11 @@
         { "label": "View on GitHub", "href": "https://github.com/hima0921/stochastic-dual-timescale-learning-model" },
         { "label": "Live app", "href": "https://hima03.shinyapps.io/app2/" }
       ],
-      "cvOrder": { "research": 6, "full": 6 }
+      "cvOrder": { "research": 6, "full": 7 }
     },
     {
       "id": "cultural-trust",
-      "portfolioOrder": 6,
+      "portfolioOrder": 8,
       "strengths": ["experiments"],
       "title": "Cultural Differences in Trust: AI vs. Human Expert Decision-Making",
       "methods": ["Mixed-effects modeling", "Experimental design", "Pre-registration"],
@@ -377,11 +429,11 @@
         { "label": "View Presentation", "href": "/HimaShanthi-Portfolio/projects/cultural-trust-presentation.html" },
         { "label": "View Pre-Registration", "href": "/HimaShanthi-Portfolio/projects/cultural-trust-preregistration.pdf" }
       ],
-      "cvOrder": { "research": 4, "full": 4 }
+      "cvOrder": { "research": 4, "full": 5 }
     },
     {
       "id": "reward-learning",
-      "portfolioOrder": 7,
+      "portfolioOrder": 9,
       "strengths": ["experiments", "apps-tools"],
       "title": "Probabilistic Reward Learning Task using PsychoPy",
       "stack": ["PsychoPy", "Python (pandas, NumPy)"],
@@ -399,11 +451,11 @@
         { "label": "View Presentation", "href": "/HimaShanthi-Portfolio/projects/reward-learning-presentation.pdf" },
         { "label": "Download Task File", "href": "/HimaShanthi-Portfolio/projects/reward-learning-task.psyexp" }
       ],
-      "cvOrder": { "research": 7, "full": 7 }
+      "cvOrder": { "research": 7, "full": 8 }
     },
     {
       "id": "mirror-neurons",
-      "portfolioOrder": 9,
+      "portfolioOrder": 11,
       "strengths": ["experiments"],
       "title": "Research Proposal: Mirror Neurons, Social Synchrony, and Collaborative Learning",
       "bullets": [
@@ -417,11 +469,11 @@
       "links": [
         { "label": "View Proposal", "href": "/HimaShanthi-Portfolio/projects/mirror-neurons-proposal.pdf" }
       ],
-      "cvOrder": { "full": 11 }
+      "cvOrder": { "full": 12 }
     },
     {
       "id": "ancova-presentation",
-      "portfolioOrder": 10,
+      "portfolioOrder": 12,
       "strengths": ["data-modeling"],
       "title": "ANCOVA Presentation",
       "onPortfolioOnly": true,
@@ -440,7 +492,7 @@
     },
     {
       "id": "sleep-caffeine-study",
-      "portfolioOrder": 11,
+      "portfolioOrder": 13,
       "strengths": ["experiments", "data-modeling"],
       "title": "The Relationship Between University Students' Sleep and Caffeine Intake (Correlational Study)",
       "onPortfolioOnly": true,

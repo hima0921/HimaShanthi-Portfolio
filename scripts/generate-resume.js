@@ -35,7 +35,8 @@ function esc(str) {
     .replace(/~/g, "\\textasciitilde{}")
     .replace(/\^/g, "\\textasciicircum{}")
     .replace(/--/g, "\u0000DASH\u0000") // protect intentional en-dashes first
-    .replace(/\u0000DASH\u0000/g, "--");
+    .replace(/\u0000DASH\u0000/g, "--")
+    .replace(/→/g, () => "$\\rightarrow$"); // pdflatex has no "→" in the text font
 }
 
 function highlights(bullets) {
@@ -118,7 +119,8 @@ function buildSkills(cv) {
   // Skill groups without a cvOrder for this CV are left out (same rule as other sections).
   const cats = forCv(data.skills, cv);
   const items = cats
-    .map((c) => `        \\item \\textbf{${esc(c.category)}:} ${c.items.map(esc).join(", ")}`)
+    // A skill group can give a different item list for one CV with "cvItems" (like "cvBullets").
+    .map((c) => `        \\item \\textbf{${esc(c.category)}:} ${((c.cvItems && c.cvItems[cv]) || c.items).map(esc).join(", ")}`)
     .join("\n");
   return `\\section{Skills}\n\n\\begin{onecolentry}\n    \\begin{highlights}\n${items}\n    \\end{highlights}\n\\end{onecolentry}`;
 }
