@@ -265,8 +265,7 @@
       "cvBullets": {
         "industry": [
           "Analyzed large-scale Stack Overflow data using Python to study changes in user behavior after AI tool releases.",
-          "Built time-series datasets and computed engagement metrics (answer rates, response time, retention) using Python.",
-          "Explored tag-based trends and basic NLP features to examine topic shifts."
+          "Built time-series datasets and computed engagement metrics (answer rates, response time, retention) using Python."
         ]
       },
       "cvOrder": { "industry": 4, "full": 3 }
@@ -319,6 +318,12 @@
         "Built a Dockerized Neo4j graph of NYC taxi trips (42 zones, 1,530 trips) and ran PageRank and BFS with Neo4j Graph Data Science.",
         "Built a streaming pipeline on local Kubernetes (Python producer → Kafka → Kafka Connect → Neo4j), tuning memory so four services ran on an 8 GB laptop."
       ],
+      "cvBullets": {
+        "industry": [
+          "Built a Dockerized Neo4j graph of NYC taxi trips and ran PageRank and BFS with Graph Data Science.",
+          "Built a Kafka → Neo4j streaming pipeline on local Kubernetes (Minikube, Helm) that ran on an 8 GB laptop."
+        ]
+      },
       "resumeLink": { "label": "GitHub", "href": "https://github.com/hima0921/nyc-taxi-graph-analytics" },
       "cvOrder": { "industry": 5, "full": 4 }
     },
