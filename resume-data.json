@@ -95,6 +95,7 @@
       "category": "Machine Learning, NLP & AI Evaluation",
       "items": ["scikit-learn", "PyTorch", "Hugging Face Transformers", "sentence-transformers", "Classification (logistic regression, random forest, SVM)", "Ridge regression", "Clustering", "Dimensionality reduction (PCA)", "Neural networks (fundamentals)", "Feature engineering", "Hyperparameter tuning", "Cross-validation", "Model evaluation (precision/recall/F1, ROC-AUC)", "Text classification", "Basic NLP", "LLM output evaluation", "Bias and fairness evaluation", "Anomaly detection", "Time-series analysis"],
       "portfolioItems": ["scikit-learn", "PyTorch", "Hugging Face Transformers", "sentence-transformers", "Classification", "Logistic Regression", "Random Forest", "SVM", "Ridge Regression", "Clustering", "PCA", "Neural Networks", "Feature Engineering", "Hyperparameter Tuning", "Cross-Validation", "Precision/Recall/F1", "ROC-AUC", "Text Classification", "Basic NLP", "LLM Evaluation", "Fairness Evaluation", "Anomaly Detection", "Time Series"],
+      "cvItems": { "research": ["scikit-learn", "PyTorch", "Hugging Face Transformers", "Classification", "Ridge regression", "Feature engineering", "Model evaluation", "Text classification", "LLM output evaluation", "Bias and fairness evaluation", "Anomaly detection", "Time-series analysis"] },
       "portfolioColor": "bg-rose-50 text-rose-700 border-rose-200",
       "cvOrder": { "industry": 2, "research": 2, "full": 2 }
     },
@@ -115,7 +116,7 @@
       "category": "Design & Prototyping",
       "items": ["Figma", "Figma Motion"],
       "portfolioColor": "bg-purple-50 text-purple-700 border-purple-200",
-      "cvOrder": { "industry": 5, "research": 6, "full": 6 }
+      "cvOrder": { "industry": 5, "full": 6 }
     },
     {
       "category": "Experimental & Research Tools",
@@ -199,9 +200,9 @@
           "Ran two LLMs (Qwen2.5-3B and 1.5B) on 3,944 test questions with batched GPU inference and measured baseline bias with BBQ's bias score."
         ],
         "research": [
-          "Built the data pipeline for a 6-person project on the BBQ bias benchmark: turned 23,080 questions across 4 demographic categories into a labeled table of 69,240 (context, question, answer) rows, and found and fixed data issues (duplicate and missing metadata).",
-          "Engineered a 1,158-feature representation for bias detection, combining sentence embeddings, cosine similarities, and NLI entailment probabilities, and showed that NLI separates wrong from correct answers (mean contradiction 0.51 vs. 0.12).",
-          "Ran two LLMs (Qwen2.5-3B and 1.5B) on 3,944 test questions with batched, resumable GPU inference, and measured baseline bias with BBQ's bias score (for example, 0.125 vs. 0.055 in ambiguous contexts for the smaller vs. larger model)."
+          "Built the data pipeline for a 6-person project on the BBQ bias benchmark: turned 23,080 questions into 69,240 labeled (context, question, answer) rows, and fixed duplicate and missing metadata.",
+          "Engineered 1,158 features (sentence embeddings, cosine similarities, NLI probabilities) and showed NLI separates wrong from correct answers (contradiction 0.51 vs. 0.12).",
+          "Ran two LLMs (Qwen2.5-3B and 1.5B) on 3,944 test questions with batched GPU inference and measured baseline bias with BBQ's bias score."
         ]
       },
       "portfolioBullets": [
@@ -480,6 +481,12 @@
         "Formulated mixed-effects modeling approach for analysis.",
         "Synthesized literature across cognition, decision-making, and human-AI interaction."
       ],
+      "cvBullets": {
+        "research": [
+          "Proposed a cross-cultural study (Mexico vs. U.S.) on AI vs. human decision-making under conflict, focusing on competence and legitimacy.",
+          "Planned a mixed-effects modeling approach and synthesized literature across cognition, decision-making, and human-AI interaction."
+        ]
+      },
       "resumeLink": { "label": "Research Proposal / 2025", "href": "https://hima0921.github.io/HimaShanthi-Portfolio/projects/cultural-trust-presentation.html" },
       "portfolioMeta": "Research Proposal · 2025",
       "portfolioCategory": "ai",
@@ -678,6 +685,9 @@
       "cvBullets": {
         "industry": [
           "Grade assignments and exams with written feedback for PSY 330 (Statistical Methods), and answer student questions about course content and SPSS."
+        ],
+        "research": [
+          "Grade assignments and exams with written feedback for PSY 330 (Statistical Methods), and answer student questions about course content and SPSS."
         ]
       },
       "cvOrder": { "industry": 2, "research": 1, "full": 1 }
@@ -704,6 +714,10 @@
       ],
       "cvBullets": {
         "industry": [
+          "Check whether AI-generated tags follow the evaluation guidelines and are accurate.",
+          "Review, tag, and clean user-generated comments, and structure them in databases so they are easy to search and reuse."
+        ],
+        "research": [
           "Check whether AI-generated tags follow the evaluation guidelines and are accurate.",
           "Review, tag, and clean user-generated comments, and structure them in databases so they are easy to search and reuse."
         ]
