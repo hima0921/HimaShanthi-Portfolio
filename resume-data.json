@@ -202,11 +202,6 @@
           "Built the data pipeline for a 6-person project on the BBQ bias benchmark: turned 23,080 questions across 4 demographic categories into a labeled table of 69,240 (context, question, answer) rows, and found and fixed data issues (duplicate and missing metadata).",
           "Engineered a 1,158-feature representation for bias detection, combining sentence embeddings, cosine similarities, and NLI entailment probabilities, and showed that NLI separates wrong from correct answers (mean contradiction 0.51 vs. 0.12).",
           "Ran two LLMs (Qwen2.5-3B and 1.5B) on 3,944 test questions with batched, resumable GPU inference, and measured baseline bias with BBQ's bias score (for example, 0.125 vs. 0.055 in ambiguous contexts for the smaller vs. larger model)."
-        ],
-        "full": [
-          "Built the data pipeline for a 6-person project on the BBQ bias benchmark: turned 23,080 questions across 4 demographic categories into a labeled table of 69,240 (context, question, answer) rows, and found and fixed data issues (duplicate and missing metadata).",
-          "Engineered a 1,158-feature representation for bias detection, combining sentence embeddings, cosine similarities, and NLI entailment probabilities, and showed that NLI separates wrong from correct answers (mean contradiction 0.51 vs. 0.12).",
-          "Ran two LLMs (Qwen2.5-3B and 1.5B) on 3,944 test questions with batched, resumable GPU inference, and measured baseline bias with BBQ's bias score (for example, 0.125 vs. 0.055 in ambiguous contexts for the smaller vs. larger model)."
         ]
       },
       "portfolioBullets": [
@@ -247,10 +242,10 @@
           "Built the shared, leak-free data pipeline used by every model in a 5-person team: time-ordered train/validation/calibration split with gaps, scaling fit on training data only, 36 cleaned features.",
           "Built a Ridge regression baseline (28 per-sensor models) that caught all 7 unseen test attacks and scored best of 5 detectors on the locked test set (0.910), ahead of a Transformer autoencoder."
         ],
-        "full": [
+        "research": [
           "Audited the BATADAL attack-detection data and found 273 attack hours hidden in unlabeled rows, with 2 of 7 attacks having no labels at all; rebuilt the labels from the published attack schedule.",
           "Built the shared, leak-free data pipeline used by every model in a 5-person team: time-ordered train/validation/calibration split with gaps, scaling fit on training data only, 36 cleaned features.",
-          "Built a Ridge regression baseline (28 per-sensor models) that caught all 7 unseen test attacks in about 1.6 hours on average and scored best of 5 detectors on the locked test set (BATADAL score 0.910), ahead of a Transformer autoencoder."
+          "Built a Ridge regression baseline (28 per-sensor models) that caught all 7 unseen test attacks and scored best of 5 detectors on the locked test set (0.910), ahead of a Transformer autoencoder."
         ]
       },
       "portfolioBullets": [
@@ -270,7 +265,7 @@
       "links": [
         { "label": "View on GitHub", "href": "https://github.com/hima0921/BATADAL-project" }
       ],
-      "cvOrder": { "industry": 3, "full": 7 }
+      "cvOrder": { "industry": 3, "research": 4, "full": 7 }
     },
     {
       "id": "trust-in-advice",
@@ -493,7 +488,7 @@
         { "label": "View Presentation", "href": "/HimaShanthi-Portfolio/projects/cultural-trust-presentation.html" },
         { "label": "View Pre-Registration", "href": "/HimaShanthi-Portfolio/projects/cultural-trust-preregistration.pdf" }
       ],
-      "cvOrder": { "research": 4, "full": 5 }
+      "cvOrder": { "research": 5, "full": 5 }
     },
     {
       "id": "reward-learning",
