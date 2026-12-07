@@ -184,8 +184,8 @@
       "featured": true,
       "strengths": ["data-modeling"],
       "title": "Detecting and Correcting Social Bias in AI Question Answering (CSE 575)",
-      "stack": ["Python", "pandas", "PyTorch", "Hugging Face Transformers", "sentence-transformers", "Git/GitHub", "Google Colab"],
-      "methods": ["Data preprocessing", "Feature engineering", "NLI", "LLM evaluation", "Bias evaluation"],
+      "stack": ["Python", "pandas", "PyTorch", "Hugging Face Transformers", "sentence-transformers"],
+      "methods": ["Feature engineering", "NLI", "LLM evaluation"],
       "bullets": [
         "Built the data pipeline for a 6-person project on the BBQ bias benchmark: turned 23,080 questions across 4 demographic categories into a labeled table of 69,240 (context, question, answer) rows, and found and fixed data issues (duplicate and missing metadata).",
         "Designed template-grouped, per-category train/val/test splits so near-duplicate questions never appear in both training and test data (prevents data leakage).",
@@ -194,9 +194,9 @@
       ],
       "cvBullets": {
         "industry": [
-          "Built the data pipeline for a 6-person project on the BBQ bias benchmark: turned 23,080 questions across 4 demographic categories into a labeled table of 69,240 (context, question, answer) rows, and found and fixed data issues (duplicate and missing metadata).",
-          "Engineered a 1,158-feature representation for bias detection, combining sentence embeddings, cosine similarities, and NLI entailment probabilities, and showed that NLI separates wrong from correct answers (mean contradiction 0.51 vs. 0.12).",
-          "Ran two LLMs (Qwen2.5-3B and 1.5B) on 3,944 test questions with batched, resumable GPU inference, and measured baseline bias with BBQ's bias score (for example, 0.125 vs. 0.055 in ambiguous contexts for the smaller vs. larger model)."
+          "Built the data pipeline for a 6-person project on the BBQ bias benchmark: turned 23,080 questions into 69,240 labeled (context, question, answer) rows, and fixed duplicate and missing metadata.",
+          "Engineered 1,158 features (sentence embeddings, cosine similarities, NLI probabilities) and showed NLI separates wrong from correct answers (contradiction 0.51 vs. 0.12).",
+          "Ran two LLMs (Qwen2.5-3B and 1.5B) on 3,944 test questions with batched GPU inference and measured baseline bias with BBQ's bias score."
         ],
         "research": [
           "Built the data pipeline for a 6-person project on the BBQ bias benchmark: turned 23,080 questions across 4 demographic categories into a labeled table of 69,240 (context, question, answer) rows, and found and fixed data issues (duplicate and missing metadata).",
@@ -217,11 +217,14 @@
         "Model testing: Ran Qwen2.5-3B and 1.5B on the test questions. The smaller model was clearly more biased: when the context didn't give the answer, it guessed a person about 69% of the time and leaned toward the stereotype. The larger model mostly answered “unknown” correctly.",
         "Teammates built the detectors and the rewriter."
       ],
+      "resumeLink": { "label": "GitHub", "href": "https://github.com/hima0921/Fairness" },
       "portfolioMeta": "Nov 2026 · Class project · 6-person team",
       "portfolioInst": "Arizona State University",
       "portfolioCategory": "ai",
       "portfolioTags": ["Fairness in ML", "LLM Bias", "BBQ Benchmark", "Data Preprocessing"],
-      "links": [],
+      "links": [
+        { "label": "View on GitHub", "href": "https://github.com/hima0921/Fairness" }
+      ],
       "cvOrder": { "industry": 4, "research": 3, "full": 6 }
     },
     {
@@ -229,8 +232,8 @@
       "portfolioOrder": 7,
       "strengths": ["data-modeling"],
       "title": "Detecting Cyberattacks in Water Distribution Systems (CSE 575)",
-      "stack": ["Python", "pandas", "scikit-learn", "PyTorch", "Jupyter", "Git/GitHub", "LaTeX"],
-      "methods": ["Anomaly detection", "Time series", "Data auditing", "Ridge regression"],
+      "stack": ["Python", "pandas", "scikit-learn", "PyTorch"],
+      "methods": ["Anomaly detection", "Time series", "Data auditing"],
       "bullets": [
         "Audited the BATADAL attack-detection data and found 273 attack hours hidden in unlabeled rows, with 2 of 7 attacks having no labels at all; rebuilt the labels from the published attack schedule.",
         "Built the shared, leak-free data pipeline used by every model in a 5-person team: time-ordered train/validation/calibration split with gaps, scaling fit on training data only, 36 cleaned features.",
@@ -242,7 +245,7 @@
         "industry": [
           "Audited the BATADAL attack-detection data and found 273 attack hours hidden in unlabeled rows, with 2 of 7 attacks having no labels at all; rebuilt the labels from the published attack schedule.",
           "Built the shared, leak-free data pipeline used by every model in a 5-person team: time-ordered train/validation/calibration split with gaps, scaling fit on training data only, 36 cleaned features.",
-          "Built a Ridge regression baseline (28 per-sensor models) that caught all 7 unseen test attacks in about 1.6 hours on average and scored best of 5 detectors on the locked test set (BATADAL score 0.910), ahead of a Transformer autoencoder."
+          "Built a Ridge regression baseline (28 per-sensor models) that caught all 7 unseen test attacks and scored best of 5 detectors on the locked test set (0.910), ahead of a Transformer autoencoder."
         ],
         "full": [
           "Audited the BATADAL attack-detection data and found 273 attack hours hidden in unlabeled rows, with 2 of 7 attacks having no labels at all; rebuilt the labels from the published attack schedule.",
@@ -600,7 +603,7 @@
       "bullets": [
         "Tested games, digital twins, and interactive apps with users to find usability problems and collect feedback."
       ],
-      "cvOrder": { "industry": 2, "research": 5, "full": 2 }
+      "cvOrder": {}
     },
     {
       "role": "Research Assistant",
