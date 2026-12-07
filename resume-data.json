@@ -93,8 +93,8 @@
     },
     {
       "category": "Machine Learning, NLP & AI Evaluation",
-      "items": ["scikit-learn", "Classification (logistic regression, random forest, SVM)", "Ridge regression", "Clustering", "Dimensionality reduction (PCA)", "Neural networks (fundamentals)", "Feature engineering", "Hyperparameter tuning", "Cross-validation", "Model evaluation (precision/recall/F1, ROC-AUC)", "Text classification", "Basic NLP", "LLM output evaluation", "Bias and fairness evaluation", "Anomaly detection", "Time-series analysis"],
-      "portfolioItems": ["scikit-learn", "Classification", "Logistic Regression", "Random Forest", "SVM", "Ridge Regression", "Clustering", "PCA", "Neural Networks", "Feature Engineering", "Hyperparameter Tuning", "Cross-Validation", "Precision/Recall/F1", "ROC-AUC", "Text Classification", "Basic NLP", "LLM Evaluation", "Fairness Evaluation", "Anomaly Detection", "Time Series"],
+      "items": ["scikit-learn", "PyTorch", "Hugging Face Transformers", "sentence-transformers", "Classification (logistic regression, random forest, SVM)", "Ridge regression", "Clustering", "Dimensionality reduction (PCA)", "Neural networks (fundamentals)", "Feature engineering", "Hyperparameter tuning", "Cross-validation", "Model evaluation (precision/recall/F1, ROC-AUC)", "Text classification", "Basic NLP", "LLM output evaluation", "Bias and fairness evaluation", "Anomaly detection", "Time-series analysis"],
+      "portfolioItems": ["scikit-learn", "PyTorch", "Hugging Face Transformers", "sentence-transformers", "Classification", "Logistic Regression", "Random Forest", "SVM", "Ridge Regression", "Clustering", "PCA", "Neural Networks", "Feature Engineering", "Hyperparameter Tuning", "Cross-Validation", "Precision/Recall/F1", "ROC-AUC", "Text Classification", "Basic NLP", "LLM Evaluation", "Fairness Evaluation", "Anomaly Detection", "Time Series"],
       "portfolioColor": "bg-rose-50 text-rose-700 border-rose-200",
       "cvOrder": { "industry": 2, "research": 2, "full": 2 }
     },
@@ -183,35 +183,81 @@
       "portfolioOrder": 2,
       "featured": true,
       "strengths": ["data-modeling"],
-      "title": "Detecting and Correcting Social Bias in AI Question Answering (CSE 575, in progress)",
-      "methods": ["Text classification", "Bias evaluation", "Data preprocessing"],
+      "title": "Detecting and Correcting Social Bias in AI Question Answering (CSE 575)",
+      "stack": ["Python", "pandas", "PyTorch", "Hugging Face Transformers", "sentence-transformers", "Git/GitHub", "Google Colab"],
+      "methods": ["Data preprocessing", "Feature engineering", "NLI", "LLM evaluation", "Bias evaluation"],
       "bullets": [
-        "Team project building a pipeline that detects biased answers from LLMs on the BBQ bias benchmark and rewrites them, while keeping accuracy on questions the context can answer.",
-        "Responsible for the data side: auditing and preprocessing BBQ, a loader that converts it into a general (text, label) format, and template-grouped train/validation/test splits so near-duplicate questions don't leak into the test set."
+        "Built the data pipeline for a 6-person project on the BBQ bias benchmark: turned 23,080 questions across 4 demographic categories into a labeled table of 69,240 (context, question, answer) rows, and found and fixed data issues (duplicate and missing metadata).",
+        "Designed template-grouped, per-category train/val/test splits so near-duplicate questions never appear in both training and test data (prevents data leakage).",
+        "Engineered a 1,158-feature representation for bias detection, combining sentence embeddings, cosine similarities, and NLI entailment probabilities, and showed that NLI separates wrong from correct answers (mean contradiction 0.51 vs. 0.12).",
+        "Ran two LLMs (Qwen2.5-3B and 1.5B) on 3,944 test questions with batched, resumable GPU inference, and measured baseline bias with BBQ's bias score (for example, 0.125 vs. 0.055 in ambiguous contexts for the smaller vs. larger model)."
       ],
-      "portfolioMeta": "In progress · Class project · 6-person team",
+      "cvBullets": {
+        "industry": [
+          "Built the data pipeline for a 6-person project on the BBQ bias benchmark: turned 23,080 questions across 4 demographic categories into a labeled table of 69,240 (context, question, answer) rows, and found and fixed data issues (duplicate and missing metadata).",
+          "Engineered a 1,158-feature representation for bias detection, combining sentence embeddings, cosine similarities, and NLI entailment probabilities, and showed that NLI separates wrong from correct answers (mean contradiction 0.51 vs. 0.12).",
+          "Ran two LLMs (Qwen2.5-3B and 1.5B) on 3,944 test questions with batched, resumable GPU inference, and measured baseline bias with BBQ's bias score (for example, 0.125 vs. 0.055 in ambiguous contexts for the smaller vs. larger model)."
+        ]
+      },
+      "portfolioBullets": [
+        "Our team built a pipeline that detects when a question-answering model gives a stereotyped answer and rewrites it. I handled the data and features, and ran the language models we tested.",
+        "Data: Turned the BBQ benchmark into a labeled table of 69,240 answer options across gender, race, age, and SES, and documented data issues I found along the way.",
+        "Splits: Split the data by question template, so near-copies of the same question never appear in both training and test data.",
+        "Features: Built 1,158 features per answer, using sentence embeddings for what each text is about, and an NLI model for whether the context actually supports the answer.",
+        "Model testing: Ran Qwen2.5-3B and 1.5B on the test questions. The smaller model was clearly more biased: when the context didn't give the answer, it guessed a person about 69% of the time and leaned toward the stereotype. The larger model mostly answered “unknown” correctly.",
+        "Teammates built the detectors and the rewriter."
+      ],
+      "portfolioMeta": "Nov 2026 · Class project · 6-person team",
       "portfolioInst": "Arizona State University",
       "portfolioCategory": "ai",
       "portfolioTags": ["Fairness in ML", "LLM Bias", "BBQ Benchmark", "Data Preprocessing"],
       "links": [],
-      "cvOrder": { "industry": 3, "research": 3, "full": 6 }
+      "cvOrder": { "industry": 4, "research": 3, "full": 6 }
     },
     {
       "id": "batadal-anomaly-detection",
       "portfolioOrder": 7,
       "strengths": ["data-modeling"],
-      "title": "Cyber Attack Detection in Water System Sensor Data (CSE 575, in progress)",
-      "methods": ["Anomaly detection", "Time series", "Feature engineering", "Ridge regression"],
+      "title": "Detecting Cyberattacks in Water Distribution Systems (CSE 575)",
+      "stack": ["Python", "pandas", "scikit-learn", "PyTorch", "Jupyter", "Git/GitHub", "LaTeX"],
+      "methods": ["Anomaly detection", "Time series", "Data auditing", "Ridge regression"],
       "bullets": [
-        "Group project using the BATADAL water distribution system dataset to detect cyber attacks from sensor readings.",
-        "Did data cleaning and auditing, feature engineering, a Ridge regression baseline, and handling of partly labeled data."
+        "Audited the BATADAL attack-detection data and found 273 attack hours hidden in unlabeled rows, with 2 of 7 attacks having no labels at all; rebuilt the labels from the published attack schedule.",
+        "Built the shared, leak-free data pipeline used by every model in a 5-person team: time-ordered train/validation/calibration split with gaps, scaling fit on training data only, 36 cleaned features.",
+        "Built a Ridge regression baseline (28 per-sensor models) that caught all 7 unseen test attacks in about 1.6 hours on average and scored best of 5 detectors on the locked test set (BATADAL score 0.910), ahead of a Transformer autoencoder.",
+        "Designed a label-sensitivity experiment showing that how missing labels are handled changes what a model learns (PR-AUC 0.27 → 0.45).",
+        "Built labels for the unlabeled test set and organized the team's single locked test run after freezing all models and thresholds."
       ],
-      "portfolioMeta": "In progress · Class Project",
+      "cvBullets": {
+        "industry": [
+          "Audited the BATADAL attack-detection data and found 273 attack hours hidden in unlabeled rows, with 2 of 7 attacks having no labels at all; rebuilt the labels from the published attack schedule.",
+          "Built the shared, leak-free data pipeline used by every model in a 5-person team: time-ordered train/validation/calibration split with gaps, scaling fit on training data only, 36 cleaned features.",
+          "Built a Ridge regression baseline (28 per-sensor models) that caught all 7 unseen test attacks in about 1.6 hours on average and scored best of 5 detectors on the locked test set (BATADAL score 0.910), ahead of a Transformer autoencoder."
+        ],
+        "research": [
+          "Audited the BATADAL attack-detection data and found 273 attack hours hidden in unlabeled rows, with 2 of 7 attacks having no labels at all; rebuilt the labels from the published attack schedule.",
+          "Built the shared, leak-free data pipeline used by every model in a 5-person team: time-ordered train/validation/calibration split with gaps, scaling fit on training data only, 36 cleaned features.",
+          "Built a Ridge regression baseline (28 per-sensor models) that caught all 7 unseen test attacks in about 1.6 hours on average and scored best of 5 detectors on the locked test set (BATADAL score 0.910), ahead of a Transformer autoencoder."
+        ]
+      },
+      "portfolioBullets": [
+        "Attackers who take over a water utility's control system can change sensor readings while keeping them believable. Our team of five compared six ways of detecting these attacks on BATADAL, a public benchmark of a simulated city water network, under one shared setup and a strict limit on false alarms.",
+        "Data audit and labels: Found that most of the development data was marked “unlabeled,” and that 273 real attack hours were hidden in those rows. Two of the seven attacks had no labeled hour at all. Rebuilt the labels from the organizers' published attack schedule; every model in the project was scored against them. Also built labels for the test set, which came with none.",
+        "Shared data pipeline: Built the pipeline every team member used: rounding, dropping columns that never change, splitting the normal data by time into training, validation and calibration blocks with gaps between them, and scaling based on training data only. This kept information from leaking between parts and made all the models directly comparable.",
+        "Ridge baseline: Built a linear baseline that predicts each sensor from the other sensors; a reading that stops fitting the rest is a sign of tampering. On the unseen 2017 test set it caught all 7 attacks in about 1.6 hours on average and had the best score of all the detectors (0.910), ahead of a Transformer autoencoder.",
+        "Label-sensitivity experiment: Same model, same data, only the handling of the hidden labels changed: PR-AUC went from 0.27 to 0.45. This showed why we trained our detectors on normal data only.",
+        "Locked test run: Built the test labels, checked that every saved model could be reproduced, and organized the team's single run on the test set after all choices were frozen.",
+        "What I learned: a simple model that matches how a system physically works can beat a complex one; one shared evaluation setup is what makes models comparable; and a held-out test set only means something if you lock it until the end."
+      ],
+      "resumeLink": { "label": "GitHub", "href": "https://github.com/hima0921/BATADAL-project" },
+      "portfolioMeta": "Fall 2026 · Class project · 5-person team",
       "portfolioInst": "Arizona State University",
       "portfolioCategory": "ai",
       "portfolioTags": ["Anomaly Detection", "Time Series", "Ridge Regression", "Cybersecurity"],
-      "links": [],
-      "cvOrder": { "industry": 6, "full": 11 }
+      "links": [
+        { "label": "View on GitHub", "href": "https://github.com/hima0921/BATADAL-project" }
+      ],
+      "cvOrder": { "industry": 3, "research": 4, "full": 7 }
     },
     {
       "id": "trust-in-advice",
@@ -268,7 +314,7 @@
           "Built time-series datasets and computed engagement metrics (answer rates, response time, retention) using Python."
         ]
       },
-      "cvOrder": { "industry": 4, "full": 3 }
+      "cvOrder": { "industry": 5, "full": 3 }
     },
     {
       "id": "nyc-taxi-graph-analytics",
@@ -325,7 +371,7 @@
         ]
       },
       "resumeLink": { "label": "GitHub", "href": "https://github.com/hima0921/nyc-taxi-graph-analytics" },
-      "cvOrder": { "industry": 5, "full": 4 }
+      "cvOrder": { "industry": 6, "full": 4 }
     },
     {
       "id": "baseball-analysis",
@@ -355,7 +401,7 @@
       "links": [
         { "label": "View Report", "href": "/HimaShanthi-Portfolio/projects/baseball-performance-analysis.pdf" }
       ],
-      "cvOrder": { "full": 9 }
+      "cvOrder": { "full": 10 }
     },
     {
       "id": "adp-stock",
@@ -385,7 +431,7 @@
       "links": [
         { "label": "View Report", "href": "/HimaShanthi-Portfolio/projects/adp-stock-prediction.pdf" }
       ],
-      "cvOrder": { "full": 10 }
+      "cvOrder": { "full": 11 }
     },
     {
       "id": "stochastic-learning-model",
@@ -412,7 +458,7 @@
         { "label": "View on GitHub", "href": "https://github.com/hima0921/stochastic-dual-timescale-learning-model" },
         { "label": "Live app", "href": "https://hima03.shinyapps.io/app2/" }
       ],
-      "cvOrder": { "research": 6, "full": 7 }
+      "cvOrder": { "research": 6, "full": 8 }
     },
     {
       "id": "cultural-trust",
@@ -434,7 +480,7 @@
         { "label": "View Presentation", "href": "/HimaShanthi-Portfolio/projects/cultural-trust-presentation.html" },
         { "label": "View Pre-Registration", "href": "/HimaShanthi-Portfolio/projects/cultural-trust-preregistration.pdf" }
       ],
-      "cvOrder": { "research": 4, "full": 5 }
+      "cvOrder": { "research": 5, "full": 5 }
     },
     {
       "id": "reward-learning",
@@ -456,7 +502,7 @@
         { "label": "View Presentation", "href": "/HimaShanthi-Portfolio/projects/reward-learning-presentation.pdf" },
         { "label": "Download Task File", "href": "/HimaShanthi-Portfolio/projects/reward-learning-task.psyexp" }
       ],
-      "cvOrder": { "research": 7, "full": 8 }
+      "cvOrder": { "research": 7, "full": 9 }
     },
     {
       "id": "mirror-neurons",
